@@ -2,6 +2,7 @@ import Link from "next/link";
 import Script from "next/script";
 import type { Metadata } from "next";
 import { TestimonialCarousel } from "./TestimonialCarousel";
+import { STRIPE_LINKS } from "./stripeLinks";
 
 
 export const metadata: Metadata = {
@@ -697,6 +698,13 @@ export default function Notes() {
           color: var(--warm-gray);
         }
 
+        .footer-manage {
+          color: var(--light-tan);
+          text-decoration: underline;
+        }
+
+        .footer-manage:hover { color: #fff; }
+
         footer {
           background-color: var(--brown);
           padding: 28px 56px;
@@ -893,7 +901,7 @@ export default function Notes() {
         <div className="gift-cta-inner">
           <h2 className="section-title">Know someone who loves music?</h2>
           <p className="gift-cta-sub">Give them the gift they&apos;ll look forward to every month. An entertaining letter in the mailbox, a collectible instrument card, and a playlist full of amazing music that they probably haven&apos;t heard before. No batteries, no screen time, no assembly required.</p>
-          <a href="https://mrdavidmusic.memberful.com/gift?plan=147377" target="_blank" rel="noopener noreferrer" className="btn-gift">Give a gift subscription</a>
+          <Link href="/notes/gift" className="btn-gift">Give a gift subscription</Link>
         </div>
       </section>
 
@@ -904,7 +912,7 @@ export default function Notes() {
           <div className="step">
             <div className="step-number">1</div>
             <h3 className="step-title">Subscribe</h3>
-            <p className="step-desc">Sign up for $12/month (US), $14/month (international), or $5/month for digital delivery. You can cancel at any time, but why would you want to? Another musical adventure will be coming your way every month!</p>
+            <p className="step-desc">Sign up for $12/month (US) or $14/month (international). You can cancel at any time, but why would you want to? Another musical adventure will be coming your way every month!</p>
           </div>
           <div className="step">
             <div className="step-number">2</div>
@@ -969,21 +977,13 @@ export default function Notes() {
             <p style={{fontSize: '13px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.7, margin: 0}}>US / Domestic</p>
             <p style={{fontSize: '32px', fontWeight: 700, margin: 0}}>$12<span style={{fontSize: '16px', fontWeight: 400}}>/month</span></p>
             <p style={{fontSize: '12px', opacity: 0.55, margin: 0, fontStyle: 'italic'}}>Letter &amp; card in the mail</p>
-            <a href="https://mrdavidmusic.memberful.com/checkout?plan=147377&return_url=https%3A%2F%2Fmrdavidmusic.com%2Fnotes" target="_blank" rel="noopener noreferrer" className="btn-waitlist">Subscribe Now</a>
+            <a href={STRIPE_LINKS.paperUS} className="btn-waitlist">Subscribe Now</a>
           </div>
           <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px'}}>
             <p style={{fontSize: '13px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.7, margin: 0}}>International</p>
             <p style={{fontSize: '32px', fontWeight: 700, margin: 0}}>$14<span style={{fontSize: '16px', fontWeight: 400}}>/month</span></p>
             <p style={{fontSize: '12px', opacity: 0.55, margin: 0, fontStyle: 'italic'}}>Letter &amp; card in the mail</p>
-            <a href="https://mrdavidmusic.memberful.com/checkout?plan=147590&return_url=https%3A%2F%2Fmrdavidmusic.com%2Fnotes" target="_blank" rel="noopener noreferrer" className="btn-waitlist">Subscribe Now</a>
-          </div>
-          <div style={{width: '1px', background: 'rgba(255,255,255,0.18)', alignSelf: 'stretch', margin: '0 8px'}} className="pricing-divider"></div>
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px'}}>
-            <p style={{fontSize: '13px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.7, margin: 0}}>Digital</p>
-            <p style={{fontSize: '32px', fontWeight: 700, margin: 0}}>$5<span style={{fontSize: '16px', fontWeight: 400}}>/month</span></p>
-            <p style={{fontSize: '12px', opacity: 0.55, margin: 0, fontStyle: 'italic'}}>Delivered by email</p>
-            {/* IMPORTANT: Replace DIGITAL_PLAN_ID with your Memberful digital plan ID */}
-            <a href="https://mrdavidmusic.memberful.com/checkout?plan=148311&return_url=https%3A%2F%2Fmrdavidmusic.com%2Fnotes" target="_blank" rel="noopener noreferrer" className="btn-waitlist">Subscribe Digitally</a>
+            <a href={STRIPE_LINKS.paperInternational} className="btn-waitlist">Subscribe Now</a>
           </div>
         </div>
       </section>
@@ -1001,6 +1001,7 @@ export default function Notes() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.26 8.26 0 004.83 1.55V6.79a4.85 4.85 0 01-1.06-.1z"/></svg>
           </a>
         </span>
+        <a href={STRIPE_LINKS.portal} className="footer-manage">Manage my subscription</a>
         <span>Durham, NC &nbsp;&middot;&nbsp; hello@mrdavidmusic.com</span>
       </footer>
     </>
