@@ -99,8 +99,8 @@ const styles = `
   .np-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px;
-    margin-top: 36px;
+    gap: 16px;
+    margin-top: 8px;
   }
 
   .np-option {
