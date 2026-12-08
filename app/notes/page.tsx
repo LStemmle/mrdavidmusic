@@ -1047,6 +1047,12 @@ export default function Notes() {
             <p style={{fontSize: '12px', opacity: 0.55, margin: 0, fontStyle: 'italic'}}>Letter &amp; card in the mail</p>
             <a href={STRIPE_LINKS.paperInternational} className="btn-waitlist">Subscribe Now</a>
           </div>
+          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px'}}>
+            <p style={{fontSize: '13px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.7, margin: 0}}>Digital</p>
+            <p style={{fontSize: '32px', fontWeight: 700, margin: 0}}>$5<span style={{fontSize: '16px', fontWeight: 400}}>/month</span></p>
+            <p style={{fontSize: '12px', opacity: 0.55, margin: 0, fontStyle: 'italic'}}>Letters by email</p>
+            <a href={STRIPE_LINKS.digital} className="btn-waitlist">Subscribe Now</a>
+          </div>
         </div>
       </section>
 

@@ -6,6 +6,7 @@
 // What it does:
 //   Gift paid            -> adds a row to the "Gifts" tab
 //   New subscription     -> adds a row to the "Subscribers" tab
+//                           (status "Active (digital)" for the digital plan)
 //   Subscription ended   -> marks that subscriber row "Canceled"
 //   Gift refunded        -> marks that gift row "Refunded"
 //
@@ -155,10 +156,14 @@ async function addGift(session) {
 async function addSubscriber(session) {
   const id = session.subscription || session.id;
   const buyer = session.customer_details || {};
+  const ship = shipping(session);
+  // Paper links require a mailing address. No address means the digital plan,
+  // so David knows there is nothing to mail.
+  const isDigital = ship.every((v) => !v);
   await addRowOnce(SUB_TAB, SUB_HEADERS, SUB_LAST_COL, id, [
     day(session.created), buyer.name || "", buyer.email || "",
-    ...shipping(session),
-    "Active", "", id,
+    ...ship,
+    isDigital ? "Active (digital)" : "Active", "", id,
   ]);
 }
 
