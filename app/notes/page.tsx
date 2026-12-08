@@ -3,6 +3,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { TestimonialCarousel } from "./TestimonialCarousel";
 import { STRIPE_LINKS } from "./stripeLinks";
+import { GiftBanner } from "./GiftBanner";
 
 
 export const metadata: Metadata = {
@@ -184,6 +185,62 @@ export default function Notes() {
           transition: background-color 0.2s;
           text-decoration: none;
           align-self: flex-start;
+        }
+
+        .gift-banner {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px 20px;
+          padding: 12px 24px;
+          background-color: var(--olive);
+          color: #fff;
+          text-align: center;
+          font-family: 'Libre Baskerville', serif;
+          font-size: 15px;
+        }
+
+        .gift-banner-link {
+          background-color: var(--parchment);
+          color: var(--brown);
+          font-size: 13px;
+          font-weight: 700;
+          padding: 8px 20px;
+          letter-spacing: 0.05em;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: background-color 0.2s;
+        }
+
+        .gift-banner-link:hover { background-color: #fff; }
+
+        .hero-buttons {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+
+        .btn-hero-gift {
+          display: inline-block;
+          background-color: transparent;
+          color: #fff;
+          font-family: 'Libre Baskerville', serif;
+          font-size: 14px;
+          padding: 12px 34px;
+          border: 2px solid var(--parchment);
+          letter-spacing: 0.06em;
+          text-decoration: none;
+          transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-hero-gift:hover {
+          background-color: var(--parchment);
+          color: var(--brown);
+        }
+
+        @media (max-width: 768px) {
+          .gift-banner { font-size: 13px; padding: 10px 16px; }
         }
 
         .btn-primary:hover { background-color: #a04e2c; }
@@ -851,6 +908,8 @@ export default function Notes() {
         }
       `}</style>
 
+      <GiftBanner />
+
       <nav>
         <Link href="/" className="nav-back">&larr; Home</Link>
         <a href="#waitlist-section" className="nav-cta">Join Us</a>
@@ -868,7 +927,10 @@ export default function Notes() {
           <p className="hero-lede hero-lede-sub">
             <span style={{color: '#fff'}}>No pressure or practice charts. Just a letter, a collectible instrument card, and a playlist from a teacher who has spent 30 years making music irresistible.</span>
           </p>
-          <a href="#waitlist-section" className="btn-primary">Join the Club</a>
+          <div className="hero-buttons">
+            <a href="#waitlist-section" className="btn-primary">Join the Club</a>
+            <Link href="/notes/gift" className="btn-hero-gift">Give a Gift</Link>
+          </div>
         </div>
       </section>
 
